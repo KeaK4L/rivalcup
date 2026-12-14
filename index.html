@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rival Cup</title>
+<meta name="claude:search" content="Prototype du site Rival Cup aux couleurs de ses visuels (blason R, noir et or, titres métal argent et or), une plateforme de tournois de jeux vidéo (EA FC, NBA 2K, UFC). On y parcourt les tournois, on s'inscrit avec la formule Combo (paiement simulé), on suit le bracket, les Rival Points, le classement, le Rival Shop et le règlement. Style noir et or, esprit esport.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--bg2:#141311;--bg3:#1d1b17;--ink:#f3efe6;--mut:#a49e90;--gold:#d8b04a;--gold2:#f6dc8a;--line:#2e2a22;--red:#e5484d;--ok:#4cc38a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:radial-gradient(circle at 20% 10%,rgba(216,176,74,.08),transparent 40%),radial-gradient(circle at 85% 60%,rgba(216,176,74,.06),transparent 40%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Exo 2',Impact,sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;line-height:1.05;margin:0 0 .4em}
+h2{background:linear-gradient(180deg,#ffe8a3,#d8a22a 60%,#a8761a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.silver{background:linear-gradient(180deg,#fff,#c9c9c9 50%,#8d8d8d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.goldt{background:linear-gradient(180deg,#ffe8a3,#e0a82e 55%,#9c6a12);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(36px,6vw,64px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
+a{color:var(--gold2)}
+p{margin:0 0 1em;max-width:68ch}
+button,.btn{font:italic 800 16px 'Exo 2',Inter,sans-serif;text-transform:uppercase;letter-spacing:.02em;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold2);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button.pri,.btn.pri{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#141008;border-color:transparent}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+input,select{font:16px Inter,sans-serif;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg3);color:var(--ink);width:100%}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 12px}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+label.chk input{width:22px;min-height:22px;margin-top:2px;accent-color:var(--gold)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}.small{font-size:14px}
+.gold{color:var(--gold2)}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo img{width:40px;height:40px;border-radius:8px;object-fit:cover}
+.logo{font-family:'Exo 2',Impact,sans-serif;font-style:italic;font-weight:900;font-size:24px;color:var(--gold2);text-decoration:none;display:flex;align-items:center;gap:8px}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav a.on{background:var(--bg3);color:var(--gold2)}
+.pts{flex:none;font-weight:800;color:#141008;background:var(--gold2);border-radius:999px;padding:6px 14px;font-size:14px;text-decoration:none}
+.demo{background:#2a2110;color:var(--gold2);text-align:center;font-size:13px;padding:6px 16px}
+section[data-v]{display:none}section[data-v].show{display:block}
+/* hero */
+.hero{position:relative;padding:0;border-bottom:1px solid var(--gold)}
+.hero .pic{display:block;width:100%;height:clamp(240px,48vw,520px);object-fit:cover;object-position:center 20%}
+.hero .ov{position:relative;margin-top:clamp(-140px,-10vw,-60px);padding:0 max(5vw,16px) clamp(28px,4vw,56px);background:linear-gradient(180deg,transparent,#0a0a0a 70px)}
+.hero h1{font-size:clamp(48px,10vw,120px);margin:0;filter:drop-shadow(0 4px 0 #000)}
+.hero .sub{font-family:'Exo 2',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(16px,2.2vw,22px);margin:6px 0 14px}
+.frame{border:1px solid var(--gold);border-radius:12px;background:rgba(10,10,10,.75);padding:16px 20px;box-shadow:0 0 24px rgba(216,176,74,.15) inset}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:3px 12px;margin-bottom:14px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.games{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;font-weight:600}
+.chip svg{width:22px;height:22px}
+.chip.soon{opacity:.55}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px;margin-top:20px}
+.step{background:var(--bg2);border:1px solid #5a4516;border-radius:14px;padding:20px}
+.step b{font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:34px;color:var(--gold);display:block;line-height:1}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card{border-color:#5a4516}
+.card .top{height:120px;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 16px;background:linear-gradient(135deg,#2b220e,#0f0e0b) center/cover}
+.card .top.fc{background-image:linear-gradient(0deg,rgba(0,0,0,.7),transparent),url(img/g-fc.jpg);background-position:center 70%}
+.card .top.nba{background-image:linear-gradient(0deg,rgba(0,0,0,.7),transparent),url(img/g-nba.jpg);background-position:center 70%}
+.card .top.ufc{background-image:linear-gradient(0deg,rgba(0,0,0,.7),transparent),url(img/g-ufc.jpg);background-position:center 70%}
+.card .top svg{width:64px;height:64px}
+.card .top .gm{font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:28px;color:#fff;text-shadow:0 2px 6px #000}
+.card .body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .row{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut)}
+.bar{height:8px;background:var(--bg3);border-radius:99px;overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.status{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#1f3326;color:var(--ok)}
+.status.live{background:#3a1416;color:#ff8a8e}
+.card .act{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 20px}
+.filters button.on{background:var(--gold);color:#141008}
+/* combo */
+.combo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.combo div{background:linear-gradient(180deg,#14110a,#070707);border:2px solid #8a6414;border-radius:10px;padding:16px 10px;text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase}
+.combo .pads{display:flex;justify-content:center;gap:4px;margin:6px 0 10px}.combo .pads svg{width:clamp(26px,5vw,44px)}
+.combo .j{border-top:1px solid #8a6414;padding-top:8px;display:block;color:#ddd}
+.combo div.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.combo strong{display:block;font-size:clamp(36px,6vw,60px);font-weight:900;line-height:1.1;background:linear-gradient(180deg,#ffe8a3,#e0a82e 55%,#9c6a12);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tiles img{width:100%;aspect-ratio:222/306;object-fit:cover;border:1px solid #5a4516;border-radius:6px;display:block}
+.ctitle{width:100%;max-width:560px;display:block;margin:0 auto 6px;-webkit-mask-image:radial-gradient(ellipse 75% 75%,#000 60%,transparent);mask-image:radial-gradient(ellipse 75% 75%,#000 60%,transparent)}
+.earn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));border:1px solid var(--gold);border-radius:14px;overflow:hidden;margin-top:14px}
+.earn div{padding:18px 10px;text-align:center;border-inline-end:1px solid #5a4516;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase}
+.earn svg{width:56px;height:56px;display:block;margin:0 auto 10px}
+.earn b{display:block;font-size:22px;margin-top:8px;color:var(--gold2)}.earn b.neg{color:var(--red)}
+.sechead{display:flex;align-items:center;gap:14px;justify-content:center;text-align:center}.sechead::before,.sechead::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.sechead h2{margin:0}
+.cart{position:sticky;bottom:12px;margin-top:20px;background:#17140d;border:1px solid var(--gold);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+/* points */
+.scale{display:grid;gap:10px;margin-top:14px}
+.scale div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4em;gap:12px;align-items:center}
+.scale span.b{height:26px;border-radius:6px;background:var(--gold)}
+.scale span.b.neg{background:var(--red)}
+.scale b{font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:22px;text-align:end}
+/* bracket */
+.br{display:grid;grid-template-columns:repeat(4,minmax(170px,1fr));gap:20px;overflow-x:auto;padding-bottom:10px}
+.rnd{display:flex;flex-direction:column;justify-content:space-around;gap:14px}
+.rnd h3{font-family:Inter;font-style:normal;text-transform:none;font-weight:800;font-size:14px;color:var(--mut);margin:0}
+.m{background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.m div{display:flex;justify-content:space-between;padding:8px 12px;font-size:14px}
+.m div+div{border-top:1px solid var(--line)}
+.m .w{color:var(--gold2);font-weight:800}
+.m .l{color:var(--mut);text-decoration:line-through}
+.m .me{background:#2a2110}
+.m.pend{border-color:var(--gold)}
+/* tables */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 10px;text-align:start;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n{font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:20px;color:var(--gold2)}
+tr.me td{background:#1d180c}
+/* profile */
+.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px}
+.big{font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:clamp(64px,10vw,110px);line-height:1;color:var(--gold2)}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.hist div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hist b.p{color:var(--ok)}.hist b.n{color:var(--red)}
+.badges{display:flex;gap:10px;flex-wrap:wrap}
+.badge{display:flex;flex-direction:column;align-items:center;gap:6px;width:96px;text-align:center;font-size:13px}
+.badge svg{width:56px;height:56px}
+.badge.off{opacity:.3}
+@media(max-width:760px){.prof{grid-template-columns:1fr}}
+/* shop */
+.item .top{height:140px;justify-content:center}
+.item .top svg{width:90px;height:90px}
+.cost{font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:26px;color:var(--gold2)}
+/* rules */
+ol.rules{padding-inline-start:1.4em;display:grid;gap:10px;max-width:80ch}
+ol.rules li{padding:10px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
+ol.rules li::marker{color:var(--gold);font-weight:800}
+/* admin */
+.req{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);margin-bottom:12px}
+.req .act{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:700px){.req{grid-template-columns:1fr}}
+/* modal */
+dialog{background:var(--bg2);color:var(--ink);border:1px solid var(--gold);border-radius:18px;padding:24px;width:min(520px,calc(100% - 32px));max-height:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.note{background:#2a2110;border-radius:10px;padding:10px 14px;font-size:14px;margin:8px 0 14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold2);color:#141008;font-weight:700;padding:12px 20px;border-radius:12px;z-index:50;display:none;max-width:calc(100% - 32px)}
+footer{border-top:1px solid var(--line);background:#070707}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#accueil"><img src="img/crestc.jpg" alt=""><span class="silver">RIVAL</span><span class="goldt">CUP</span></a>
+  <nav id="nav">
+    <a href="#accueil">Accueil</a><a href="#tournois">Tournois</a><a href="#bracket">Bracket</a><a href="#classement">Classement</a><a href="#shop">Rival Shop</a><a href="#profil">Mon profil</a><a href="#reglement">Règlement</a><a href="#admin">Admin</a>
+  </nav>
+  <a class="pts" href="#profil" id="hpts">0 RP</a>
+</div></header>
+<div class="demo">Prototype de démonstration : joueurs, tournois et coûts du shop sont des exemples, et aucun paiement réel n'est effectué.</div>
+
+<main>
+<!-- ACCUEIL -->
+<section data-v="accueil">
+  <div class="hero">
+    <img class="pic" src="img/hero.jpg" alt="Joueurs Rival Cup autour du blason R">
+    <div class="ov"><div class="wrap">
+      <h1><span class="silver">RIVAL</span> <span class="goldt">CUP</span></h1>
+      <p class="sub"><span class="silver">Joue. Gagne des points.</span> <span class="goldt">Échange. Domine.</span></p>
+      <div class="frame" style="max-width:640px"><p style="margin:0">Inscris-toi aux tournois <strong class="gold">EA FC, NBA 2K et UFC</strong>, joue tes matchs en live, fais valider tes résultats et cumule des Rival Points à échanger dans le <strong class="gold">Rival Shop</strong>. Réservé aux 18 ans et plus.</p></div>
+      <div class="cta" style="margin-top:18px"><a class="btn pri" href="#tournois">Voir les tournois</a><a class="btn" href="#reglement">Lire le règlement</a></div>
+      <div class="games" id="homeGames"></div>
+    </div></div>
+  </div>
+
+  <div class="band"><div class="wrap">
+    <h2>Comment ça marche</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Crée ton compte</h3><p class="mut small">Accès réservé aux joueurs majeurs. Tu reçois 15 Rival Points de bienvenue.</p></div>
+      <div class="step"><b>2</b><h3>Choisis ta formule</h3><p class="mut small">Un, deux ou trois tournois avec la formule Combo. Une seule inscription par tournoi.</p></div>
+      <div class="step"><b>3</b><h3>Joue en live</h3><p class="mut small">Sur PS5, diffuse ton match sur Twitch. Sur PC, partage ton écran sur Discord.</p></div>
+      <div class="step"><b>4</b><h3>Envoie ta preuve</h3><p class="mut small">Capture ou vidéo à un admin. Le résultat validé fait avancer le bracket.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band" style="background:var(--bg2)"><div class="wrap">
+    <h2>Prochains tournois</h2>
+    <div class="grid" id="homeT"></div>
+  </div></div>
+
+  <div class="band" style="border-top:1px solid #5a4516"><div class="wrap" style="max-width:760px;text-align:center">
+    <img class="ctitle" src="img/combo-title.jpg" alt="Rival Combo">
+    <p class="sub" style="font-family:'Exo 2',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:20px"><span class="silver">Plus tu joues,</span> <span class="goldt">plus tu économises !</span></p>
+    <div class="combo" id="homeCombo"></div>
+    <div class="sechead" style="margin:22px 0 12px"><h2 style="font-size:22px">Choisis tes jeux</h2></div>
+    <div class="tiles"><img src="img/g-ufc.jpg" alt="UFC"><img src="img/g-nba.jpg" alt="NBA"><img src="img/g-fc.jpg" alt="FIFA"></div>
+    <p class="small mut" style="margin:14px auto 0">Tarifs en conception. Ce prototype ne débite rien.</p>
+  </div></div>
+
+  <div class="band" style="border-top:1px solid #5a4516"><div class="wrap">
+    <div class="sechead"><h2><span class="silver">Rival</span>Points</h2></div>
+    <p class="mut" style="text-align:center;margin:8px auto 0">Comment gagner des points ? Barème provisoire, appliqué quand un admin valide un résultat.</p>
+    <div class="earn" id="scale"></div>
+    <div class="prof" style="margin-top:28px;align-items:center">
+      <img src="img/coins.jpg" alt="Pièces Rival Points" style="width:100%;max-width:340px;border-radius:12px;margin:0 auto">
+      <div><h2>Pourquoi cumuler des points ?</h2><p class="mut">Tes points débloquent des récompenses exclusives dans le Rival Shop : cartes cadeaux, matériel gaming, consoles et bien plus encore.</p><a class="btn pri" href="#shop">Ouvrir le Rival Shop</a></div>
+    </div>
+    <p class="sub goldt" style="text-align:center;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:clamp(24px,4vw,40px);margin-top:36px">IT'S NEVER OVER.</p>
+  </div></div>
+</section>
+
+<!-- TOURNOIS -->
+<section data-v="tournois"><div class="band"><div class="wrap">
+  <h2>Tournois</h2>
+  <p class="mut">Ajoute un à trois tournois à ta sélection : la formule Combo s'applique automatiquement.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="tList"></div>
+  <div class="cart" id="cart"></div>
+</div></div></section>
+
+<!-- BRACKET -->
+<section data-v="bracket"><div class="band"><div class="wrap">
+  <h2 id="bTitle">Bracket</h2>
+  <p class="mut" id="bSub"></p>
+  <div class="br" id="br"></div>
+  <p class="small mut" style="margin-top:12px">Un match encadré en or attend la validation d'un admin. Ta ligne est surlignée.</p>
+</div></div></section>
+
+<!-- CLASSEMENT -->
+<section data-v="classement"><div class="band"><div class="wrap">
+  <h2>Classement de la saison</h2>
+  <p class="mut">Classé par Rival Points. Les pseudos sont des exemples.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Joueur</th><th>Jeu principal</th><th>Victoires</th><th>Rival Points</th></tr></thead><tbody id="lb"></tbody></table></div>
+</div></div></section>
+
+<!-- SHOP -->
+<section data-v="shop"><div class="band"><div class="wrap">
+  <img src="img/shop.jpg" alt="Rival Shop" style="width:min(300px,80%);display:block;margin-bottom:10px">
+  <p class="mut">Échange tes Rival Points contre des cadeaux en stock. Les articles et leurs coûts sont des exemples : les prix ne sont pas encore fixés.</p>
+  <div class="grid" id="shopL"></div>
+</div></div></section>
+
+<!-- PROFIL -->
+<section data-v="profil"><div class="band"><div class="wrap">
+  <h2 id="pName">Mon profil</h2>
+  <p class="mut" id="pSub"></p>
+  <div class="prof">
+    <div class="panel">
+      <div class="mut small">Solde actuel</div>
+      <div class="big" id="pPts">0</div>
+      <div class="mut">Rival Points</div>
+      <h3 style="margin-top:24px">Badges</h3>
+      <div class="badges" id="pBadges"></div>
+    </div>
+    <div class="panel">
+      <h3>Mes inscriptions</h3>
+      <div class="hist" id="pIns"></div>
+      <h3 style="margin-top:24px">Historique des points</h3>
+      <div class="hist" id="pHist"></div>
+      <div style="margin-top:20px"><button id="reset">Réinitialiser la démo</button></div>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- REGLEMENT -->
+<section data-v="reglement"><div class="band"><div class="wrap">
+  <h2>Règlement officiel</h2>
+  <p class="mut">Version temporaire. S'inscrire à un tournoi vaut acceptation complète de ces règles.</p>
+  <ol class="rules" id="rules"></ol>
+</div></div></section>
+
+<!-- ADMIN -->
+<section data-v="admin"><div class="band"><div class="wrap">
+  <h2>Espace admin</h2>
+  <p class="mut">Résultats envoyés par les joueurs. Valider attribue les points et fait avancer le bracket. Cet espace sera réservé au staff.</p>
+  <div id="reqs"></div>
+  <h3 style="margin-top:28px">Joueurs bannis</h3>
+  <div id="bans" class="mut"></div>
+</div></div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><strong class="gold">RIVAL CUP</strong><br>Tournois de jeux vidéo entre joueurs majeurs.</div>
+  <div>Problème ou contestation : contacte un admin sur le Discord.</div>
+  <div>Les noms de jeux sont cités à titre indicatif ; Rival Cup n'est affilié à aucun éditeur.</div>
+</div></footer>
+
+<dialog id="dlg"><form id="frm" method="dialog">
+  <h3>Confirmer l'inscription</h3>
+  <p class="mut small" id="dSum"></p>
+  <div class="two">
+    <label>Pseudo<input id="fPseudo" required autocomplete="nickname"></label>
+    <label>Plateforme<select id="fPlat"><option>PS5</option><option>PC</option></select></label>
+  </div>
+  <label id="fStreamL">Chaîne Twitch (PS5) ou pseudo Discord (PC)<input id="fStream" required></label>
+  <label class="chk"><input type="checkbox" id="fAge" required>Je confirme avoir 18 ans ou plus.</label>
+  <label class="chk"><input type="checkbox" id="fRules" required>J'accepte le règlement officiel du Rival Cup.</label>
+  <div class="note">Paiement simulé : aucun argent n'est débité. Le moyen de paiement réel sera choisi après validation juridique.</div>
+  <div class="cta"><button type="submit" class="pri" id="fOk">Payer (simulé)</button><button type="button" id="fNo">Annuler</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const ICON={
+ fc:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#f3efe6"/><path d="M32 20l11 8-4 13H25l-4-13z" fill="#141008"/><path d="M32 4v16M43 28l17-6M39 41l10 15M25 41L15 56M21 28L4 22" stroke="#141008" stroke-width="3"/></svg>',
+ nba:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#e07a2e"/><path d="M4 32h56M32 4v56M12 12c10 10 10 30 0 40M52 12c-10 10-10 30 0 40" stroke="#141008" stroke-width="3" fill="none"/></svg>',
+ ufc:'<svg viewBox="0 0 64 64"><path d="M14 22c0-8 6-12 14-12h12c8 0 12 6 12 12v14c0 8-6 14-14 14H26c-8 0-12-4-12-10z" fill="#c8302f"/><path d="M14 30h24M26 10v20" stroke="#7a1616" stroke-width="3"/><rect x="18" y="48" width="30" height="10" rx="3" fill="#f3efe6"/></svg>',
+ fn:'<svg viewBox="0 0 64 64"><path d="M32 6l24 14v24L32 58 8 44V20z" fill="#6a5acd"/></svg>',
+ rl:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#2f7fd6"/><path d="M14 40l10-16h20l6 16z" fill="#f3efe6"/></svg>',
+ cs:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="#e7a23b" stroke-width="5"/><path d="M32 2v18M32 44v18M2 32h18M44 32h18" stroke="#e7a23b" stroke-width="4"/></svg>'
+};
+const GAMES=[{k:'fc',n:'EA FC'},{k:'nba',n:'NBA 2K'},{k:'ufc',n:'UFC'},{k:'fn',n:'Fortnite',soon:1},{k:'rl',n:'Rocket League',soon:1},{k:'cs',n:'Counter-Strike',soon:1}];
+const gname=k=>GAMES.find(g=>g.k===k).n;
+
+const TOURS=[
+ {id:'t0',g:'fc',n:'EA FC Open test',d:'dim. 20 déc. 2026 · 20h',plat:'PS5 · PC',max:8,reg:8,st:'live'},
+ {id:'t1',g:'fc',n:'EA FC Cup #1',d:'sam. 9 janv. 2027 · 19h',plat:'PS5 · PC',max:16,reg:11,st:'open'},
+ {id:'t2',g:'nba',n:'NBA 2K Cup #1',d:'sam. 16 janv. 2027 · 20h',plat:'PS5',max:16,reg:6,st:'open'},
+ {id:'t3',g:'ufc',n:'UFC Fight Night #1',d:'dim. 17 janv. 2027 · 18h',plat:'PS5',max:8,reg:3,st:'open'},
+ {id:'t4',g:'nba',n:'NBA 2K Cup #2',d:'sam. 30 janv. 2027 · 20h',plat:'PS5',max:16,reg:0,st:'open'}
+];
+const PAD='<svg viewBox="0 0 64 40"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#b07a16"/></linearGradient></defs><path d="M14 4h36c7 0 11 6 12 14l2 12c1 7-7 10-11 4l-5-6H16l-5 6c-4 6-12 3-11-4l2-12C3 10 7 4 14 4z" fill="url(#pg)"/><path d="M16 12v10M11 17h10" stroke="#141008" stroke-width="3"/><circle cx="46" cy="13" r="2.5" fill="#141008"/><circle cx="46" cy="21" r="2.5" fill="#141008"/></svg>';
+const COMBO=[{n:1,p:5},{n:2,p:8},{n:3,p:10}];
+const price=n=>n<=0?0:n<=3?COMBO[n-1].p:10+(n-3)*5;
+const GI=(d)=>`<svg viewBox="0 0 64 64"><defs><linearGradient id="gi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#b07a16"/></linearGradient></defs>${d}</svg>`;
+const SCALE=[
+ {l:'Bienvenue',p:15,i:GI('<path d="M8 26h48v32H8z" fill="url(#gi)"/><path d="M4 18h56v10H4z" fill="url(#gi)"/><path d="M28 18h8v40h-8z" fill="#141008"/><path d="M32 18c-6-12-20-12-16-2 2 3 10 2 16 2 6 0 14 1 16-2 4-10-10-10-16 2z" fill="none" stroke="url(#gi)" stroke-width="4"/>')},
+ {l:'Victoire',p:4,i:GI('<path d="M16 6h32v12c0 12-7 20-16 20S16 30 16 18z" fill="url(#gi)"/><path d="M16 10H6c0 10 5 15 12 15M48 10h10c0 10-5 15-12 15" stroke="url(#gi)" stroke-width="4" fill="none"/><path d="M28 38h8v8h-8zM18 46h28v10H18z" fill="url(#gi)"/>')},
+ {l:'Ragequit',p:-3,i:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#c8302f"/><path d="M18 22l10 5M46 22l-10 5" stroke="#3a0b0b" stroke-width="4"/><circle cx="24" cy="31" r="3" fill="#3a0b0b"/><circle cx="40" cy="31" r="3" fill="#3a0b0b"/><path d="M20 47c6-8 18-8 24 0" stroke="#3a0b0b" stroke-width="4" fill="none"/></svg>'}
+];
+const RULES=['Tout tournoi est interdit aux mineurs.','Les joueurs PS5 diffusent leurs matchs et combats sur Twitch ; les joueurs PC partagent leur écran sur le Discord.','Une seule inscription par tournoi et par joueur.',"L'inscription est définitive uniquement après réception du paiement.","L'inscription vaut acceptation complète des règles.",'Insultes, provocation, discrimination, menaces ou harcèlement entraînent un bannissement du Rival Cup.',"L'organisation se réserve le droit de refuser toute candidature.","Chaque joueur doit être disponible dans les délais imposés par l'organisation.",'Les joueurs doivent disposer d\'une connexion stable.','Une absence non justifiée entraîne l\'élimination du tournoi choisi.','Toute forme de cheat, glitch ou exploitation de bug entraîne une exclusion du Rival Cup.',"Toute décision prise par l'organisation est finale.",'Les participants peuvent utiliser toutes leurs connaissances techniques pendant les matchs et combats.','En cas de déconnexions multiples, volontaires ou non, le joueur est banni du Rival Cup.',"À la fin de chaque match ou combat, les résultats sont envoyés à un admin Discord (capture ou vidéo).",'Les récompenses sont remises uniquement aux gagnants, après vérification des résultats.','En cas de problème, prévenez les admins ou les organisateurs.',"En cas de contestation, l'absence de preuve peut entraîner la validation du résultat annoncé par l'adversaire."];
+const SHOP=[
+ {n:'Maillot Rival Cup',c:120,s:12,i:'<svg viewBox="0 0 64 64"><path d="M20 8l-14 8 6 12 6-3v31h28V25l6 3 6-12-14-8c-2 5-6 7-12 7s-10-2-12-7z" fill="#141008" stroke="#d8b04a" stroke-width="2.5"/><text x="32" y="44" text-anchor="middle" font-family="Exo 2" font-style="italic" font-weight="900" font-size="12" fill="#d8b04a">RC</text></svg>'},
+ {n:'Carte cadeau PSN 20 €',c:180,s:8,i:'<svg viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="36" rx="5" fill="#2f5bd6"/><rect x="6" y="22" width="52" height="7" fill="#1b3a8f"/><text x="48" y="44" text-anchor="end" font-family="Exo 2" font-style="italic" font-weight="900" font-size="12" fill="#fff">20 €</text></svg>'},
+ {n:'Sweat Rival Cup',c:220,s:6,i:'<svg viewBox="0 0 64 64"><path d="M22 8h20l16 10-4 14-6-2v26H16V30l-6 2-4-14z" fill="#1d1b17" stroke="#d8b04a" stroke-width="2.5"/><path d="M26 8c0 6 12 6 12 0" stroke="#d8b04a" stroke-width="2.5" fill="none"/></svg>'},
+ {n:'Casque gaming',c:350,s:3,i:'<svg viewBox="0 0 64 64"><path d="M12 38V32a20 20 0 0140 0v6" stroke="#d8b04a" stroke-width="5" fill="none"/><rect x="8" y="34" width="12" height="20" rx="4" fill="#d8b04a"/><rect x="44" y="34" width="12" height="20" rx="4" fill="#d8b04a"/></svg>'},
+ {n:'Manette PS5',c:450,s:2,i:'<svg viewBox="0 0 64 64"><path d="M14 20h36c6 0 10 6 11 14l2 12c1 6-6 9-10 4l-5-6H16l-5 6c-4 5-11 2-10-4l2-12c1-8 5-14 11-14z" fill="#f3efe6"/><circle cx="20" cy="31" r="4" fill="#141008"/><circle cx="44" cy="28" r="2" fill="#141008"/><circle cx="48" cy="32" r="2" fill="#141008"/><circle cx="40" cy="32" r="2" fill="#141008"/><circle cx="44" cy="36" r="2" fill="#141008"/></svg>'},
+ {n:'Inscription offerte (1 tournoi)',c:60,s:20,i:'<svg viewBox="0 0 64 64"><path d="M6 18h52v10a6 6 0 000 12v10H6V40a6 6 0 000-12z" fill="#d8b04a"/><path d="M24 18v32" stroke="#141008" stroke-dasharray="4 3" stroke-width="2"/><text x="42" y="38" text-anchor="middle" font-family="Exo 2" font-style="italic" font-weight="900" font-size="12" fill="#141008">RC</text></svg>'}
+];
+const BADGES=[
+ {k:'first',n:'Premier tournoi',c:'#d8b04a'},
+ {k:'win',n:'Première victoire',c:'#f6dc8a'},
+ {k:'fair',n:'Fair-play',c:'#4cc38a'},
+ {k:'combo',n:'Combo x3',c:'#e07a2e'},
+ {k:'champ',n:'Champion',c:'#ffd700'}
+];
+const OTHERS=[
+ {n:'Kobra_BXL',g:'fc',w:9,p:51},{n:'DunkLord32',g:'nba',w:7,p:43},{n:'IronJab',g:'ufc',w:6,p:36},{n:'Zizou_RC',g:'fc',w:5,p:32},
+ {n:'MambaMindset',g:'nba',w:4,p:28},{n:'LiegeLegend',g:'fc',w:4,p:25},{n:'Octagon.be',g:'ufc',w:3,p:24},{n:'NightCross',g:'fc',w:2,p:20},
+ {n:'BuzzerBeater',g:'nba',w:1,p:19},{n:'SoftHands',g:'fc',w:0,p:12}
+];
+
+const KEY='rivalcup-demo-v1';
+const fresh=()=>({
+ user:{name:'RivalDemo',plat:'PS5',stream:'twitch.tv/rivaldemo'},
+ hist:[{d:'14 déc.',l:'Points de bienvenue',p:15},{d:'20 déc.',l:'Victoire quart de finale · EA FC Open test',p:4}],
+ ins:['t0'],combos:0,bought:[],cart:[],filter:'all',bans:['ToxicTiti'],
+ rounds:[
+  [{a:'RivalDemo',b:'SoftHands',w:'RivalDemo'},{a:'Kobra_BXL',b:'NightCross',w:'Kobra_BXL'},{a:'Zizou_RC',b:'LiegeLegend',w:'Zizou_RC'},{a:'ToxicTiti',b:'GoalMachine',w:'GoalMachine',note:'Ragequit'}],
+  [{a:'RivalDemo',b:'Kobra_BXL'},{a:'Zizou_RC',b:'GoalMachine'}],
+  [{a:'',b:''}],
+  [{a:''}]
+ ],
+ reqs:[
+  {r:1,m:0,claim:'RivalDemo',score:'3 - 2',proof:'Live Twitch · twitch.tv/rivaldemo (VOD)'},
+  {r:1,m:1,claim:'Zizou_RC',score:'2 - 1',proof:'Capture d\'écran envoyée sur Discord'}
+ ],
+ extra:{}
+});
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const pts=()=>S.hist.reduce((a,h)=>a+h.p,0)-S.bought.reduce((a,b)=>a+b.c,0);
+const today=()=>new Date().toLocaleDateString('fr-BE',{day:'numeric',month:'short'});
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600)};
+
+const chip=g=>`<span class="chip${g.soon?' soon':''}">${ICON[g.k]}${g.n}${g.soon?' · bientôt':''}</span>`;
+const card=t=>{
+ const full=t.reg>=t.max,mine=S.ins.includes(t.id),inCart=S.cart.includes(t.id);
+ let act;
+ if(t.st==='live')act=`<a class="btn pri" href="#bracket">Voir le bracket</a>`;
+ else if(mine)act=`<button disabled>Inscrit</button>`;
+ else if(full)act=`<button disabled>Complet</button>`;
+ else act=`<button class="${inCart?'pri':''}" data-add="${t.id}">${inCart?'Dans ma sélection':'Ajouter à ma sélection'}</button>`;
+ return `<article class="card"><div class="top ${t.g}"><span class="gm">${gname(t.g)}</span></div><div class="body">
+ <div class="row"><span>${t.d}</span><span class="status${t.st==='live'?' live':''}">${t.st==='live'?'En cours':'Inscriptions ouvertes'}</span></div>
+ <h3>${esc(t.n)}</h3>
+ <div class="row"><span>${t.plat}</span><span>${t.reg+(mine&&t.st!=='live'?1:0)} / ${t.max} joueurs</span></div>
+ <div class="bar"><i style="width:${Math.min(100,(t.reg+(mine&&t.st!=='live'?1:0))/t.max*100)}%"></i></div>
+ <div class="act">${act}</div></div></article>`;
+};
+const renderCombo=(el,n)=>{el.innerHTML=COMBO.map(c=>`<div class="${n===c.n?'on':''}"><span>${c.n} tournoi${c.n>1?'s':''}</span><strong>${c.p}€</strong><span class="pads">${PAD.repeat(c.n)}</span><span class="j">${c.n} jeu${c.n>1?'x':''}</span></div>`).join('')};
+
+function renderHome(){
+ $('#homeGames').innerHTML=GAMES.map(chip).join('');
+ $('#homeT').innerHTML=TOURS.filter(t=>t.st==='open').slice(0,3).map(card).join('');
+ renderCombo($('#homeCombo'),0);
+  $('#scale').innerHTML=SCALE.map(s=>`<div>${s.i}${s.l}<b class="${s.p<0?'neg':''}">${s.p>0?'+':''}${s.p} points</b></div>`).join('');
+}
+function renderTours(){
+ const fs=[{k:'all',n:'Tous'},...GAMES.filter(g=>!g.soon)];
+ $('#filters').innerHTML=fs.map(f=>`<button class="${S.filter===f.k?'on':''}" data-f="${f.k}">${f.n}</button>`).join('');
+ $('#tList').innerHTML=TOURS.filter(t=>S.filter==='all'||t.g===S.filter).map(card).join('');
+ const n=S.cart.length,c=$('#cart');
+ c.style.display=n?'flex':'none';
+ if(n){const next=n<3?` · ajoute-en ${3-n===1?'un':'deux'} de plus pour ${COMBO[2].p} € les trois`:'';
+  c.innerHTML=`<div><strong>${n} tournoi${n>1?'s':''} sélectionné${n>1?'s':''} · <span class="gold">${price(n)} €</span></strong><div class="small mut">Formule Combo${n<=3?' '+n:''}${next}</div></div><div class="cta" style="margin:0"><button data-clear>Vider</button><button class="pri" data-checkout>Confirmer l'inscription</button></div>`}
+}
+function renderBracket(){
+ const t=TOURS[0];
+ $('#bTitle').textContent=t.n;
+ $('#bSub').textContent=`${gname(t.g)} · ${t.d} · ${t.max} joueurs · élimination directe`;
+ const names=['Quarts de finale','Demi-finales','Finale','Vainqueur'];
+ const me=S.user.name;
+ const line=(p,w,m)=>{if(!p)return `<div class="mut"><span>À déterminer</span></div>`;const cls=[m.w?(m.w===p?'w':'l'):'',p===me?'me':''].join(' ');return `<div class="${cls}"><span>${esc(p)}</span><span>${m.w===p?'✓':''}</span></div>`};
+ $('#br').innerHTML=S.rounds.map((r,i)=>`<div class="rnd"><h3>${names[i]}</h3>${r.map((m,j)=>{
+  if(i===3)return `<div class="m"><div class="${m.a?'w':'mut'}"><span>${m.a?esc(m.a)+' · champion':'À déterminer'}</span></div></div>`;
+  const pend=S.reqs.some(q=>q.r===i&&q.m===j);
+  return `<div class="m${pend?' pend':''}">${line(m.a,0,m)}${line(m.b,0,m)}${m.note?`<div class="small mut"><span>${m.note}</span></div>`:''}</div>`}).join('')}</div>`).join('');
+}
+function renderLB(){
+ const meWins=S.hist.filter(h=>h.p===4).length;
+ const rows=[...OTHERS.map(o=>({...o,p:o.p+(S.extra[o.n]||0),w:o.w+((S.extra[o.n]||0)>0?Math.floor((S.extra[o.n])/4):0)})),{n:S.user.name,g:'fc',w:meWins,p:pts(),me:1}].sort((a,b)=>b.p-a.p);
+ $('#lb').innerHTML=rows.map((r,i)=>`<tr class="${r.me?'me':''}"><td class="n">${i+1}</td><td><strong>${esc(r.n)}</strong>${r.me?' <span class="gold small">(toi)</span>':''}</td><td>${gname(r.g)}</td><td>${r.w}</td><td class="n">${r.p}</td></tr>`).join('');
+}
+function renderShop(){
+ const p=pts();
+ $('#shopL').innerHTML=SHOP.map((it,i)=>{const own=S.bought.filter(b=>b.n===it.n).length,left=it.s-own;
+  return `<article class="card item"><div class="top">${it.i}</div><div class="body"><h3>${it.n}</h3>
+  <div class="row"><span class="cost">${it.c} RP</span><span>${left} en stock</span></div>
+  <div class="bar"><i style="width:${Math.min(100,p/it.c*100)}%"></i></div>
+  <div class="small mut">${p>=it.c?'Tu as assez de points.':`Il te manque ${it.c-p} RP.`}</div>
+  <div class="act"><button class="pri" data-buy="${i}" ${p<it.c||left<1?'disabled':''}>Échanger</button></div></div></article>`}).join('');
+}
+function badgeSvg(b,on){return `<div class="badge${on?'':' off'}"><svg viewBox="0 0 64 64"><path d="M32 4l24 10v18c0 14-10 24-24 28C18 56 8 46 8 32V14z" fill="${b.c}"/><path d="M32 18l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#141008"/></svg><span>${b.n}</span></div>`}
+function renderProfile(){
+ const u=S.user,p=pts();
+ $('#pName').textContent=u.name;
+ $('#pSub').textContent=`${u.plat} · ${u.stream} · membre depuis le 14 déc.`;
+ $('#pPts').textContent=p;
+ const has={first:S.ins.length>0,win:S.hist.some(h=>h.p===4),fair:!S.hist.some(h=>h.p<0),combo:S.combos>0,champ:S.rounds[3][0].a===u.name};
+ $('#pBadges').innerHTML=BADGES.map(b=>badgeSvg(b,has[b.k])).join('');
+ $('#pIns').innerHTML=S.ins.map(id=>{const t=TOURS.find(x=>x.id===id);return `<div><span>${esc(t.n)}<br><span class="small mut">${t.d}</span></span><b class="gold">${t.st==='live'?'En cours':'Confirmé'}</b></div>`}).join('')||'<p class="mut">Aucune inscription.</p>';
+ const rows=[...S.hist.map(h=>({d:h.d,l:h.l,p:h.p})),...S.bought.map(b=>({d:b.d,l:'Rival Shop · '+b.n,p:-b.c}))].reverse();
+ $('#pHist').innerHTML=rows.map(h=>`<div><span>${esc(h.l)}<br><span class="small mut">${esc(h.d)}</span></span><b class="${h.p>0?'p':'n'}">${h.p>0?'+':''}${h.p}</b></div>`).join('');
+}
+function renderAdmin(){
+ $('#reqs').innerHTML=S.reqs.length?S.reqs.map((q,i)=>{const m=S.rounds[q.r][q.m],other=q.claim===m.a?m.b:m.a;
+  return `<div class="req"><div><strong>${esc(m.a)} contre ${esc(m.b)}</strong> <span class="mut small">· ${['Quart','Demi-finale','Finale'][q.r]} · EA FC Open test</span><br>
+  <span class="small">${esc(q.claim)} annonce une victoire ${esc(q.score)}</span><br><span class="small mut">Preuve : ${esc(q.proof)}</span></div>
+  <div class="act"><button class="pri" data-ok="${i}">Valider</button><button data-rq="${i}">Ragequit de ${esc(other)}</button><button data-ko="${i}">Refuser</button></div></div>`}).join(''):'<p class="mut">Aucun résultat en attente.</p>';
+ $('#bans').textContent=S.bans.join(', ')||'Aucun.';
+}
+function renderAll(){$('#hpts').textContent=pts()+' RP';renderHome();renderTours();renderBracket();renderLB();renderShop();renderProfile();renderAdmin()}
+$('#rules').innerHTML=RULES.map(r=>`<li>${r}</li>`).join('');
+
+const VIEWS=['accueil','tournois','bracket','classement','shop','profil','reglement','admin'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'accueil';
+ document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('show',s.dataset.v===v));
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+ window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+function advance(q,winner,ragequitter){
+ const m=S.rounds[q.r][q.m];m.w=winner;if(ragequitter)m.note='Ragequit';
+ const nr=S.rounds[q.r+1],slot=Math.floor(q.m/2);
+ if(q.r+1===3)nr[0].a=winner;else{if(q.m%2===0)nr[slot].a=winner;else nr[slot].b=winner}
+ const lbl=`Victoire ${['quart de finale','demi-finale','finale'][q.r]} · EA FC Open test`;
+ if(winner===S.user.name)S.hist.push({d:today(),l:lbl,p:4});else S.extra[winner]=(S.extra[winner]||0)+4;
+ if(ragequitter){if(ragequitter===S.user.name)S.hist.push({d:today(),l:'Ragequit · EA FC Open test',p:-3});else S.extra[ragequitter]=(S.extra[ragequitter]||0)-3}
+ S.reqs=S.reqs.filter(x=>x!==q);
+ const nm=q.r+1<3?S.rounds[q.r+1][slot]:null;
+ if(nm&&nm.a&&nm.b&&!S.reqs.some(x=>x.r===q.r+1&&x.m===slot)){const c=Math.random()<.5?nm.a:nm.b;S.reqs.push({r:q.r+1,m:slot,claim:c,score:'2 - 1',proof:c===S.user.name?'Live Twitch · '+S.user.stream:'Vidéo envoyée sur Discord'})}
+}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.f){S.filter=d.f;renderTours();save();return}
+ if(d.add){const i=S.cart.indexOf(d.add);if(i>=0)S.cart.splice(i,1);else S.cart.push(d.add);renderTours();save();return}
+ if('clear' in d){S.cart=[];renderTours();save();return}
+ if('checkout' in d){
+  const n=S.cart.length;
+  $('#dSum').textContent=`${S.cart.map(id=>TOURS.find(t=>t.id===id).n).join(', ')} · Formule Combo ${Math.min(n,3)} : ${price(n)} €`;
+  $('#fOk').textContent=`Payer ${price(n)} € (simulé)`;
+  $('#fPseudo').value=S.user.name;$('#fPlat').value=S.user.plat;$('#fStream').value=S.user.stream;
+  $('#fAge').checked=false;$('#fRules').checked=false;
+  $('#dlg').showModal();return}
+ if(b.id==='fNo'){$('#dlg').close();return}
+ if(d.buy){const it=SHOP[+d.buy];if(pts()<it.c)return;S.bought.push({n:it.n,c:it.c,d:today()});save();renderAll();toast(`${it.n} échangé contre ${it.c} RP. Un admin te contactera pour la remise.`);return}
+ if(d.ok){const q=S.reqs[+d.ok];advance(q,q.claim,null);save();renderAll();toast('Résultat validé : +4 RP pour '+q.claim);return}
+ if(d.rq){const q=S.reqs[+d.rq],m=S.rounds[q.r][q.m],o=q.claim===m.a?m.b:m.a;advance(q,q.claim,o);save();renderAll();toast(`Ragequit enregistré : −3 RP pour ${o}, +4 RP pour ${q.claim}`);return}
+ if(d.ko){S.reqs.splice(+d.ko,1);save();renderAll();toast('Résultat refusé : le joueur doit renvoyer une preuve.');return}
+ if(b.id==='reset'){S=fresh();save();renderAll();toast('Démo réinitialisée.');return}
+});
+$('#fPlat').addEventListener('change',e=>{$('#fStreamL').firstChild.textContent=e.target.value==='PS5'?'Chaîne Twitch ':'Pseudo Discord '});
+$('#frm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=S.cart.length;
+ const nn=$('#fPseudo').value.trim()||S.user.name,on=S.user.name;
+ if(nn!==on){S.rounds.forEach(r=>r.forEach(m=>['a','b','w'].forEach(k=>{if(m[k]===on)m[k]=nn})));S.reqs.forEach(q=>{if(q.claim===on)q.claim=nn})}
+ S.user.name=nn;S.user.plat=$('#fPlat').value;S.user.stream=$('#fStream').value.trim();
+ S.ins.push(...S.cart.filter(id=>!S.ins.includes(id)));if(n>=3)S.combos++;S.cart=[];
+ $('#dlg').close();save();renderAll();toast(`Inscription confirmée pour ${n} tournoi${n>1?'s':''} (paiement simulé).`);
+});
+
+renderAll();route();
+}
+</script>
+</body>
+</html>
